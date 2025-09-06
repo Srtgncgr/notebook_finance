@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "203427110406",
+    "project_id": "notebookfinance-5ab16",
+    "storage_bucket": "notebookfinance-5ab16.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203427110406:android:5cbeeabbb0eda71d8c2d87",
+        "android_client_info": {
+          "package_name": "com.notebookfinance.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkIaiMbEBycT5YuZN_npNa5MjxfkrXtPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
