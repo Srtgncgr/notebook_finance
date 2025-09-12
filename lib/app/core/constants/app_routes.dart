@@ -10,6 +10,7 @@ class AppRoutes {
   static const String addExpense = '/add-expense';
   static const String editExpense = '/edit-expense';
   static const String expenseDetail = '/expense-detail';
+  static const String spendingView = '/spending-view';
   
   // Category Routes
   static const String categories = '/categories';
@@ -20,6 +21,10 @@ class AppRoutes {
   static const String budget = '/budget';
   static const String addBudget = '/add-budget';
   static const String editBudget = '/edit-budget';
+  static const String budgetPlanning = '/budget-planning';
+  static const String goals = '/goals';
+  static const String recurringExpenses = '/recurring-expenses';
+  static const String reports = '/reports';
   
   // Analytics Routes
   static const String analytics = '/analytics';

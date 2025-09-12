@@ -54,9 +54,11 @@ dependencies:
   
   # Charts
   fl_chart: ^0.69.0
+  syncfusion_flutter_charts: ^26.2.14
   
   # UI Components
   google_fonts: ^6.2.1
+  lucide_icons_flutter: ^3.1.0
 
 dev_dependencies:
   flutter_test:
@@ -110,14 +112,14 @@ flutter:
   #       - asset: fonts/TrajanPro_Bold.ttf
   #         weight: 700
   #
-  # Custom Fonts
-  fonts:
-    - family: Inter
-      fonts:
-        - asset: assets/fonts/Inter-Regular.ttf
-        - asset: assets/fonts/Inter-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Inter-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
-          weight: 700
+  # Custom Fonts - Google Fonts kullanıldığı için gerekli değil
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700

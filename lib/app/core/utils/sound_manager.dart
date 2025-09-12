@@ -36,7 +36,8 @@ class SoundManager {
   
   // Buton tıklama sesi
   static Future<void> playButtonClick() async {
-    await playSound(AppAssets.buttonClickSound);
+    // Geçici olarak ses çalma devre dışı - ses dosyası yok
+    // await playSound(AppAssets.buttonClickSound);
   }
   
   // Başarı sesi

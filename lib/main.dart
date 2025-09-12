@@ -30,6 +30,7 @@ class MyApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Notebook Finance',
       theme: AppTheme.lightTheme,
+      debugShowCheckedModeBanner: false,
       routerConfig: router,
     );
   }

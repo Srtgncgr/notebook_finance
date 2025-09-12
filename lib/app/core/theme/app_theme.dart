@@ -3,6 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_typography.dart';
 import '../constants/app_dimensions.dart';
+import '../../presentation/widgets/notebook_card.dart';
+import '../../presentation/widgets/notebook_button.dart';
+import '../../presentation/widgets/notebook_text_field.dart';
+import '../../presentation/widgets/notebook_app_bar.dart';
+import '../../presentation/widgets/notebook_fab.dart';
+import '../../presentation/widgets/notebook_bottom_nav.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -35,7 +41,7 @@ class AppTheme {
       ),
       
       // Card Tema
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: AppColors.card,
         elevation: AppDimensions.cardElevation,
         shape: RoundedRectangleBorder(
@@ -48,7 +54,7 @@ class AppTheme {
         margin: const EdgeInsets.all(AppDimensions.paddingSM),
       ),
       
-      // Button Temaları
+      // Button Temaları - NotebookButton ile uyumlu
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
@@ -101,7 +107,7 @@ class AppTheme {
         ),
       ),
       
-      // Input Tema
+      // Input Tema - NotebookTextField ile uyumlu
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.card,
@@ -109,14 +115,14 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppDimensions.mediumRadius),
           borderSide: const BorderSide(
             color: AppColors.border,
-            width: AppDimensions.inputBorderWidth,
+            width: 1.5,
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDimensions.mediumRadius),
           borderSide: const BorderSide(
             color: AppColors.border,
-            width: AppDimensions.inputBorderWidth,
+            width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
@@ -130,7 +136,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppDimensions.mediumRadius),
           borderSide: const BorderSide(
             color: AppColors.destructive,
-            width: AppDimensions.inputBorderWidth,
+            width: 1.5,
           ),
         ),
         contentPadding: const EdgeInsets.symmetric(
@@ -145,7 +151,7 @@ class AppTheme {
         ),
       ),
       
-      // FAB Tema
+      // FAB Tema - NotebookFAB ile uyumlu
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
@@ -153,13 +159,13 @@ class AppTheme {
         shape: CircleBorder(),
       ),
       
-      // Bottom Navigation Tema
+      // Bottom Navigation Tema - NotebookBottomNav ile uyumlu
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: AppColors.surface,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.foreground,
         type: BottomNavigationBarType.fixed,
-        elevation: 8,
+        elevation: 0,
       ),
       
       // Divider Tema

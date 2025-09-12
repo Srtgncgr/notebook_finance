@@ -2,23 +2,10 @@ import 'package:flutter/services.dart';
 import '../constants/app_assets.dart';
 
 class AssetLoader {
-  // Font yükleme
+  // Font yükleme - Google Fonts kullanıldığı için gerekli değil
   static Future<void> loadFonts() async {
-    try {
-      // Inter font ailesi
-      await rootBundle.load(AppAssets.interFont);
-      await rootBundle.load(AppAssets.interBoldFont);
-      await rootBundle.load(AppAssets.interSemiBoldFont);
-      await rootBundle.load(AppAssets.interMediumFont);
-      await rootBundle.load(AppAssets.interLightFont);
-      
-      // Patrick Hand font
-      await rootBundle.load(AppAssets.patrickHandFont);
-      
-      print('Fontlar başarıyla yüklendi');
-    } catch (e) {
-      print('Font yükleme hatası: $e');
-    }
+    // Google Fonts kullanıldığı için font yükleme gerekmiyor
+    print('Google Fonts kullanıldığı için font yükleme atlandı');
   }
   
   // Gerekli asset'leri önceden yükle

@@ -20,11 +20,17 @@ class AuthService {
       );
       
       // Kullanıcı bilgilerini Firestore'a kaydet
-      await _firestore.collection('users').doc(result.user!.uid).set({
-        'email': email,
-        'createdAt': FieldValue.serverTimestamp(),
-        'lastLoginAt': FieldValue.serverTimestamp(),
-      });
+      try {
+        await _firestore.collection('users').doc(result.user!.uid).set({
+          'email': email,
+          'createdAt': FieldValue.serverTimestamp(),
+          'lastLoginAt': FieldValue.serverTimestamp(),
+        });
+        print('Kullanıcı Firestore\'a kaydedildi: ${result.user!.uid}');
+      } catch (firestoreError) {
+        print('Firestore kayıt hatası: $firestoreError');
+        // Firestore hatası olsa bile kullanıcı oluşturuldu, devam et
+      }
       
       return result;
     } catch (e) {
@@ -41,10 +47,22 @@ class AuthService {
         password: password,
       );
       
-      // Son giriş zamanını güncelle
-      await _firestore.collection('users').doc(result.user!.uid).update({
-        'lastLoginAt': FieldValue.serverTimestamp(),
-      });
+      // Son giriş zamanını güncelle veya kullanıcı dokümanı oluştur
+      try {
+        await _firestore.collection('users').doc(result.user!.uid).update({
+          'lastLoginAt': FieldValue.serverTimestamp(),
+        });
+        print('Son giriş zamanı güncellendi: ${result.user!.uid}');
+      } catch (updateError) {
+        // Doküman yoksa oluştur
+        print('Doküman bulunamadı, oluşturuluyor: $updateError');
+        await _firestore.collection('users').doc(result.user!.uid).set({
+          'email': email,
+          'createdAt': FieldValue.serverTimestamp(),
+          'lastLoginAt': FieldValue.serverTimestamp(),
+        });
+        print('Kullanıcı dokümanı oluşturuldu: ${result.user!.uid}');
+      }
       
       return result;
     } catch (e) {

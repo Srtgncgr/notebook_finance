@@ -4,45 +4,45 @@ import 'package:google_fonts/google_fonts.dart';
 class AppTypography {
   // Font Aileleri
   static const String primaryFont = 'Inter';
-  static const String titleFont = 'Patrick Hand';
+  static const String titleFont = 'Inter';
   
   // Başlık Stilleri
-  static TextStyle get h1 => GoogleFonts.patrickHand(
+  static TextStyle get h1 => GoogleFonts.inter(
     fontSize: 32,
     fontWeight: FontWeight.bold,
     color: const Color(0xFF2B2220),
     height: 1.2,
   );
   
-  static TextStyle get h2 => GoogleFonts.patrickHand(
+  static TextStyle get h2 => GoogleFonts.inter(
     fontSize: 28,
     fontWeight: FontWeight.bold,
     color: const Color(0xFF2B2220),
     height: 1.3,
   );
   
-  static TextStyle get h3 => GoogleFonts.patrickHand(
+  static TextStyle get h3 => GoogleFonts.inter(
     fontSize: 24,
     fontWeight: FontWeight.w600,
     color: const Color(0xFF2B2220),
     height: 1.3,
   );
   
-  static TextStyle get h4 => GoogleFonts.patrickHand(
+  static TextStyle get h4 => GoogleFonts.inter(
     fontSize: 20,
     fontWeight: FontWeight.w600,
     color: const Color(0xFF2B2220),
     height: 1.4,
   );
   
-  static TextStyle get h5 => GoogleFonts.patrickHand(
+  static TextStyle get h5 => GoogleFonts.inter(
     fontSize: 18,
     fontWeight: FontWeight.w500,
     color: const Color(0xFF2B2220),
     height: 1.4,
   );
   
-  static TextStyle get h6 => GoogleFonts.patrickHand(
+  static TextStyle get h6 => GoogleFonts.inter(
     fontSize: 16,
     fontWeight: FontWeight.w500,
     color: const Color(0xFF2B2220),
@@ -95,14 +95,14 @@ class AppTypography {
   );
   
   // Defter Teması Özel Stiller
-  static TextStyle get notebookTitle => GoogleFonts.patrickHand(
+  static TextStyle get notebookTitle => GoogleFonts.inter(
     fontSize: 24,
     fontWeight: FontWeight.bold,
     color: const Color(0xFFC98F2A),
     height: 1.2,
   );
   
-  static TextStyle get notebookSubtitle => GoogleFonts.patrickHand(
+  static TextStyle get notebookSubtitle => GoogleFonts.inter(
     fontSize: 18,
     fontWeight: FontWeight.w500,
     color: const Color(0xFF2B2220),

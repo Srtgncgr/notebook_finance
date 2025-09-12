@@ -59,11 +59,11 @@ class AppAssets {
   static const String deleteExpenseSound = 'assets/sounds/delete_expense.wav';
   static const String budgetAlertSound = 'assets/sounds/budget_alert.wav';
   
-  // Font Assets
-  static const String interFont = 'assets/fonts/Inter-Regular.ttf';
-  static const String interBoldFont = 'assets/fonts/Inter-Bold.ttf';
-  static const String interSemiBoldFont = 'assets/fonts/Inter-SemiBold.ttf';
-  static const String interMediumFont = 'assets/fonts/Inter-Medium.ttf';
-  static const String interLightFont = 'assets/fonts/Inter-Light.ttf';
-  static const String patrickHandFont = 'assets/fonts/PatrickHand-Regular.ttf';
+  // Font Assets - Google Fonts kullanıldığı için gerekli değil
+  // static const String interFont = 'assets/fonts/Inter-Regular.ttf';
+  // static const String interBoldFont = 'assets/fonts/Inter-Bold.ttf';
+  // static const String interSemiBoldFont = 'assets/fonts/Inter-SemiBold.ttf';
+  // static const String interMediumFont = 'assets/fonts/Inter-Medium.ttf';
+  // static const String interLightFont = 'assets/fonts/Inter-Light.ttf';
+  // static const String patrickHandFont = 'assets/fonts/PatrickHand-Regular.ttf';
 }

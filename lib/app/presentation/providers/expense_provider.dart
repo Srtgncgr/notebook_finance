@@ -1,16 +1,31 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/entities/expense.dart';
 import '../../domain/repositories/expense_repository.dart';
+import '../../data/repositories/expense_repository_impl.dart';
+import '../../data/datasources/firestore_datasource.dart';
+import 'auth_provider.dart';
 
-// Expense Repository Provider (will be implemented later)
+// Firestore Data Source Provider
+final firestoreDataSourceProvider = Provider<FirestoreDataSource>((ref) {
+  return FirestoreDataSource();
+});
+
+// Expense Repository Provider
 final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) {
-  throw UnimplementedError('ExpenseRepository implementation needed');
+  final dataSource = ref.watch(firestoreDataSourceProvider);
+  return ExpenseRepositoryImpl(dataSource);
 });
 
 // Expenses List Provider
 final expensesProvider = FutureProvider.family<List<Expense>, String>((ref, userId) async {
   final repository = ref.watch(expenseRepositoryProvider);
   return await repository.getExpenses(userId);
+});
+
+// Expenses Stream Provider (canlı güncellenen liste)
+final expensesStreamProvider = StreamProvider.family<List<Expense>, ({String userId, int? limit})>((ref, params) {
+  final repository = ref.watch(expenseRepositoryProvider);
+  return repository.watchExpenses(params.userId, limit: params.limit);
 });
 
 // Expenses by Date Range Provider
@@ -45,3 +60,20 @@ final expenseLoadingProvider = StateProvider<bool>((ref) => false);
 
 // Error Message Provider
 final expenseErrorProvider = StateProvider<String?>((ref) => null);
+
+// All Expenses Provider (for current user)
+final allExpensesProvider = StreamProvider<List<Expense>>((ref) {
+  final authState = ref.watch(authStateProvider);
+  
+  return authState.when(
+    data: (user) {
+      if (user == null) {
+        return Stream.value(<Expense>[]);
+      }
+      final repository = ref.watch(expenseRepositoryProvider);
+      return repository.watchExpenses(user.uid);
+    },
+    loading: () => Stream.value(<Expense>[]),
+    error: (_, __) => Stream.value(<Expense>[]),
+  );
+});
